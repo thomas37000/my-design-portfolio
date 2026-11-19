@@ -64,7 +64,12 @@ const DesignProjects = () => {
   }
 
   return (
-    <HorizontalGallery id="design-projects" title="Projets Web Design" className="bg-muted/30">
+    <HorizontalGallery
+      id="design-projects"
+      title="Projets Web Design"
+      className="bg-muted/30"
+      size="large"
+    >
       {projectCards}
     </HorizontalGallery>
   );

@@ -131,13 +131,13 @@ const Projet = () => {
           Retour
         </Button>
 
-        <article className="max-w-4xl mx-auto">
-          {projectImages.length > 0 && (
-            <div className="mb-8">
-              <ImageSlider images={projectImages} alt={project.titre} />
-            </div>
-          )}
+        {projectImages.length > 0 && (
+          <div className="mb-10 max-w-6xl mx-auto">
+            <ImageSlider images={projectImages} alt={project.titre} />
+          </div>
+        )}
 
+        <article className="max-w-4xl mx-auto">
           <header className="mb-8">
             <h1 className="text-4xl font-bold mb-4 text-foreground">{project.titre}</h1>
             {project.organisme && (

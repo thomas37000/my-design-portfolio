@@ -58,7 +58,7 @@ const ImageSlider = ({ images, alt }: ImageSliderProps) => {
 
   if (images.length === 1) {
     return (
-      <div ref={containerRef} className="relative overflow-hidden rounded-lg aspect-video">
+      <div ref={containerRef} className="relative overflow-hidden rounded-lg aspect-[16/10]">
         <img
           src={images[0]}
           alt={alt}
@@ -70,7 +70,7 @@ const ImageSlider = ({ images, alt }: ImageSliderProps) => {
 
   return (
     <div ref={containerRef} className="relative overflow-hidden rounded-lg">
-      <div className="relative aspect-video">
+      <div className="relative aspect-[16/10]">
         <img
           ref={imageRef}
           src={images[currentIndex]}

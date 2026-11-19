@@ -9,9 +9,21 @@ interface HorizontalGalleryProps {
   title: string;
   className?: string;
   id?: string;
+  size?: "default" | "large";
 }
 
-const HorizontalGallery = ({ children, title, className = "", id }: HorizontalGalleryProps) => {
+const CARD_SIZES = {
+  default: "flex-shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[30vw]",
+  large: "flex-shrink-0 w-[92vw] sm:w-[78vw] md:w-[60vw] lg:w-[42vw]",
+};
+
+const HorizontalGallery = ({
+  children,
+  title,
+  className = "",
+  id,
+  size = "default",
+}: HorizontalGalleryProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
@@ -107,7 +119,7 @@ const HorizontalGallery = ({ children, title, className = "", id }: HorizontalGa
             {children.map((child, index) => (
               <div
                 key={index}
-                className="flex-shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[30vw]"
+                className={CARD_SIZES[size]}
               >
                 {child}
               </div>
