@@ -26,6 +26,7 @@ export const navLinks: NavLink[] = [
   },
   { id: "skills", label: "Compétences" },
   { id: "services", label: "Services" },
+  { id: "blog", label: "Blog" },
   { id: "contact", label: "Contact" },
 ];
 

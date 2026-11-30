@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
 import { Menu, X, ArrowLeft } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
@@ -12,9 +12,20 @@ const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isScrolled = useScrolled(50);
   const location = useLocation();
+  const navigate = useNavigate();
   const isProjectPage = location.pathname.startsWith("/projet/");
 
   const scrollToSection = (id: string) => {
+    if (id === "blog") {
+      navigate("/blog");
+      setIsMobileMenuOpen(false);
+      return;
+    }
+    if (location.pathname !== "/") {
+      navigate(id === "home" ? "/" : `/#${id}`);
+      setIsMobileMenuOpen(false);
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });

@@ -15,6 +15,7 @@ import CVManager from "@/components/admin/CVManager";
 import ContentManager from "@/components/admin/ContentManager";
 import ImageManager from "@/components/admin/ImageManager";
 import ServicesManager from "@/components/admin/ServicesManager";
+import BlogManager from "@/components/admin/BlogManager";
 
 const Admin = () => {
   const { user, loading, isAdmin } = useAuth();
@@ -77,12 +78,13 @@ const Admin = () => {
         </div>
 
         <Tabs defaultValue="dev" className="w-full">
-          <TabsList className="grid w-full max-w-7xl grid-cols-9">
+          <TabsList className="grid w-full max-w-7xl grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 h-auto">
             <TabsTrigger value="dev">Projets Dev</TabsTrigger>
             <TabsTrigger value="design">Projets Design</TabsTrigger>
             <TabsTrigger value="images">Images</TabsTrigger>
             <TabsTrigger value="skills">Compétences</TabsTrigger>
             <TabsTrigger value="services">Services</TabsTrigger>
+            <TabsTrigger value="blog">Blog</TabsTrigger>
             <TabsTrigger value="cv">CV</TabsTrigger>
             <TabsTrigger value="content">Contenu</TabsTrigger>
             <TabsTrigger value="messages" className="relative">
@@ -165,6 +167,19 @@ const Admin = () => {
             </Card>
           </TabsContent>
 
+          <TabsContent value="blog" className="mt-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Blog</CardTitle>
+                <CardDescription>
+                  Créez, modifiez et publiez les articles de votre page Blog
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <BlogManager />
+              </CardContent>
+            </Card>
+          </TabsContent>
 
           <TabsContent value="cv" className="mt-6">
             <Card>
