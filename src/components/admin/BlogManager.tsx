@@ -50,8 +50,17 @@ const EMPTY_FORM: FormState = {
   published_at: null,
 };
 
+type PostFilter = "all" | "published" | "draft";
+
+const FILTERS: { value: PostFilter; label: string }[] = [
+  { value: "all", label: "Tous" },
+  { value: "published", label: "Publiés" },
+  { value: "draft", label: "Brouillons" },
+];
+
 const BlogManager = () => {
   const { posts, isLoading, createPost, updatePost, deletePost } = useBlogPosts(true);
+  const [filter, setFilter] = useState<PostFilter>("all");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [editing, setEditing] = useState<BlogPost | null>(null);
@@ -151,6 +160,16 @@ const BlogManager = () => {
 
   const isSaving = createPost.isPending || updatePost.isPending;
 
+  const counts = {
+    all: posts.length,
+    published: posts.filter((p) => p.published).length,
+    draft: posts.filter((p) => !p.published).length,
+  };
+
+  const visiblePosts = posts.filter((post) =>
+    filter === "all" ? true : filter === "published" ? post.published : !post.published,
+  );
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -166,6 +185,31 @@ const BlogManager = () => {
         </Button>
       </div>
 
+      <div
+        role="tablist"
+        aria-label="Filtrer les articles"
+        className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-border bg-muted/40 p-1"
+      >
+        {FILTERS.map(({ value, label }) => (
+          <button
+            key={value}
+            type="button"
+            role="tab"
+            aria-selected={filter === value}
+            onClick={() => setFilter(value)}
+            className={
+              "rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
+              (filter === value
+                ? "bg-background text-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground")
+            }
+          >
+            {label}
+            <span className="ml-1.5 text-xs text-muted-foreground">{counts[value]}</span>
+          </button>
+        ))}
+      </div>
+
       {isLoading ? (
         <div className="flex justify-center py-12">
           <Loader2 className="h-6 w-6 animate-spin text-primary" />
@@ -174,9 +218,15 @@ const BlogManager = () => {
         <p className="text-center text-muted-foreground py-12">
           Aucun article pour le moment. Cliquez sur « Nouvel article » pour commencer.
         </p>
+      ) : visiblePosts.length === 0 ? (
+        <p className="text-center text-muted-foreground py-12">
+          {filter === "published"
+            ? "Aucun article publié pour le moment."
+            : "Aucun brouillon pour le moment."}
+        </p>
       ) : (
         <div className="space-y-3">
-          {posts.map((post) => (
+          {visiblePosts.map((post) => (
             <div
               key={post.id}
               className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-lg border border-border bg-card"
